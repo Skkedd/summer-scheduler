@@ -1,0 +1,2 @@
+Superseded by Summer Operations. No distribution or active scheduler UI.
+The original main.py / ui.py pairing remains the historical entry. The unused RunTab adapter requires explicit settings from the host. Never package the checkout wholesale. The core export excludes all workbooks, output, credentials, application state and generated binaries. Use Python 3.11+ for the standard-library core. GUI and spreadsheet dependencies are outside this core. Validate parity with the web capacity slice before proposing more engine features.
