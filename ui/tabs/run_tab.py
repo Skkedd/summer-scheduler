@@ -6,10 +6,11 @@ from services.scenario_service import ScenarioInput, run_scenario
 
 
 class RunTab(QWidget):
-    def __init__(self, get_rooms_callback):
+    def __init__(self, get_rooms_callback, get_settings_callback):
         super().__init__()
 
         self.get_rooms = get_rooms_callback
+        self.get_settings = get_settings_callback
 
         layout = QVBoxLayout()
 
@@ -41,20 +42,17 @@ class RunTab(QWidget):
 
         staff = self.staff_input.value()
 
-        # simple staffing map (can expand later)
-        staff_by_day = {day: staff for day in range(1, 60)}
-
+        settings = self.get_settings()
         scenario = ScenarioInput(
+            settings=settings,
             rooms=rooms,
-            start_day=1,
-            end_day=20,
-            cleaning_staff_by_day=staff_by_day,
-            run_cleaning=True,
-            run_carpet=False,
+            cleaning_staff_by_day={
+                day: staff for day in range(settings.current_day, settings.target_end_day + 1)
+            },
         )
 
         result = run_scenario(scenario)
 
         self.result_label.setText(
-            f"Finish Day: {result.projected_finish_day} | Deadline Met: {result.deadline_met}"
+            f"Finish Day: {result.finish_day} | Deadline Met: {result.met_deadline}"
         )

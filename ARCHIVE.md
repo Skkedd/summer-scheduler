@@ -1,0 +1,4 @@
+Superseded by Summer Operations. No distribution or active scheduler UI.
+The original main.py / ui.py pairing remains the historical entry. The unused RunTab adapter requires explicit settings from the host. Never package the checkout wholesale. The core export excludes all workbooks, output, credentials, application state and generated binaries. Use Python 3.11+ for the standard-library core. GUI and spreadsheet dependencies are outside this core. Validate parity with the web capacity slice before proposing more engine features.
+
+For the optional offline workbook check install workbook-requirements.txt in isolation and run python -B -m unittest test_capacity test_workbook. The service schedules one synthetic room and reads the exported temporary workbook. The desktop GUI remains archived.
